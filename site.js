@@ -4,20 +4,20 @@ const siteConfig = {
   email: 'peptidebuyers@protonmail.com',
   emailSubject: 'Peptide Buyers – Research Peptide Enquiry',
   reports: [
-    {id:"42599",name:"Thymosin α1 20mg",date:"2026-11-22",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-42599.png",purity:"99.246%; 99.310%"},
-    {id:"252871",name:"Retatrutide 20mg",date:"2026-11-19",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-252871.png",purity:"99.708%; 99.748%; 99.763%; 99.748%"},
-    {id:"250421",name:"Tirzepatide 100mg",date:"2026-11-12",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-250421.png",purity:"99.931%"},
-    {id:"250412",name:"Retatrutide 60mg",date:"2026-11-12",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-250412.png",purity:"99.845%"},
-    {id:"250438",name:"MOTS-C 40mg",date:"2026-11-11",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-250438.png",purity:"98.817%"},
-    {id:"250427",name:"SS-31 50mg",date:"2026-11-11",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-250427.png",purity:"99.834%"},
-    {id:"248514",name:"TB-4 20mg (Full Chain)",date:"2026-11-11",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-248514.png",purity:"98.564%; 98.191%"},
-    {id:"248506",name:"BPC-157 20mg",date:"2026-11-11",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-248506.png",purity:"99.860%; 99.894%"},
-    {id:"248484",name:"Retatrutide 10mg",date:"2026-11-11",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-248484.png",purity:"99.053%; 99.081%"},
-    {id:"248471",name:"BPC-157 10mg + TB-4 10mg (Full Chain)",date:"2026-11-11",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-248471.png",extra:"Reported quantities: BPC-157 11.81mg / 10.59mg; TB-500 10.94mg / 9.71mg"},
-    {id:"42221",name:"BPC-157 / TB-4 / KPV 20/20/20mg blend",date:"2026-11-11",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-42221.png",purity:"99.008%",extra:"Blend purity: 99.008%"},
-    {id:"248523",name:"Tirzepatide 20mg",date:"2026-11-10",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-248523.png",purity:"99.620%; 99.684%"},
-    {id:"247266",name:"AC-SDKP 10mg + TB-frag (1-4)",date:"2026-11-09",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-247266.png",purity:"99.805%",extra:"Result: 12.24mg · Purity: 99.805%"},
-    {id:"41728",name:"Retatrutide 40mg",date:"2026-11-04",image:"https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-41728.png",purity:"99.832%; 99.855%; 99.699%"}
+    {id:"42599",name:"Thymosin α1 20mg",date:"2026-11-22",image:"./reports/report-42599.png",purity:"99.246%; 99.310%"},
+    {id:"252871",name:"Retatrutide 20mg",date:"2026-11-19",image:"./reports/report-252871.png",purity:"99.708%; 99.748%; 99.763%; 99.748%"},
+    {id:"250421",name:"Tirzepatide 100mg",date:"2026-11-12",image:"./reports/report-250421.png",purity:"99.931%"},
+    {id:"250412",name:"Retatrutide 60mg",date:"2026-11-12",image:"./reports/report-250412.png",purity:"99.845%"},
+    {id:"250438",name:"MOTS-C 40mg",date:"2026-11-11",image:"./reports/report-250438.png",purity:"98.817%"},
+    {id:"250427",name:"SS-31 50mg",date:"2026-11-11",image:"./reports/report-250427.png",purity:"99.834%"},
+    {id:"248514",name:"TB-4 20mg (Full Chain)",date:"2026-11-11",image:"./reports/report-248514.png",purity:"98.564%; 98.191%"},
+    {id:"248506",name:"BPC-157 20mg",date:"2026-11-11",image:"./reports/report-248506.png",purity:"99.860%; 99.894%"},
+    {id:"248484",name:"Retatrutide 10mg",date:"2026-11-11",image:"./reports/report-248484.png",purity:"99.053%; 99.081%"},
+    {id:"248471",name:"BPC-157 10mg + TB-4 10mg (Full Chain)",date:"2026-11-11",image:"./reports/report-248471.png",extra:"Reported quantities: BPC-157 11.81mg / 10.59mg; TB-500 10.94mg / 9.71mg"},
+    {id:"42221",name:"BPC-157 / TB-4 / KPV 20/20/20mg blend",date:"2026-11-11",image:"./reports/report-42221.png",purity:"99.008%",extra:"Blend purity: 99.008%"},
+    {id:"248523",name:"Tirzepatide 20mg",date:"2026-11-10",image:"./reports/report-248523.png",purity:"99.620%; 99.684%"},
+    {id:"247266",name:"AC-SDKP 10mg + TB-frag (1-4)",date:"2026-11-09",image:"./reports/report-247266.png",purity:"99.805%",extra:"Result: 12.24mg · Purity: 99.805%"},
+    {id:"41728",name:"Retatrutide 40mg",date:"2026-11-04",image:"./reports/report-41728.png",purity:"99.832%; 99.855%; 99.699%"}
   ]
 };
 const telegram=document.getElementById('telegram');
