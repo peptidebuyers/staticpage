@@ -24,6 +24,23 @@ const telegram=document.getElementById('telegram');
 const email=document.getElementById('email');
 telegram.href=siteConfig.telegramUrl;telegram.target='_blank';telegram.rel='noopener noreferrer';telegram.removeAttribute('aria-disabled');
 email.href='mailto:'+siteConfig.email+'?subject='+encodeURIComponent(siteConfig.emailSubject);email.removeAttribute('aria-disabled');
+// Load report images from the deployed site first, then fall back to the
+// public main-branch copy if the hosting deployment has not copied /reports.
+function setReportImage(image, report){
+  const localPath='./reports/report-'+report.id+'.png';
+  const rawPath='https://raw.githubusercontent.com/peptidebuyers/staticpage/main/reports/report-'+report.id+'.png';
+  image.onerror=()=>{
+    if(image.dataset.reportFallback!=='used'){
+      image.dataset.reportFallback='used';
+      image.src=rawPath;
+    }else{
+      image.classList.add('report-image-unavailable');
+      image.alt='Report image currently unavailable';
+    }
+  };
+  image.dataset.reportFallback='';
+  image.src=localPath;
+}
 const list=document.getElementById('report-list');
 const dateFormatter=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
 for(const report of siteConfig.reports){
@@ -40,7 +57,7 @@ for(const report of siteConfig.reports){
   const actions=document.createElement('div');actions.className='report-actions';
   const view=document.createElement('button');view.type='button';view.className='view-report-button';view.textContent='View Report';
   view.addEventListener('click',()=>openReportViewer(report));actions.append(view);
-  const thumbnail=document.createElement('img');thumbnail.className='report-thumbnail';thumbnail.src=report.image;thumbnail.alt='';thumbnail.loading='lazy';
+  const thumbnail=document.createElement('img');thumbnail.className='report-thumbnail';thumbnail.alt='Laboratory report thumbnail';thumbnail.loading='lazy';setReportImage(thumbnail,report);
   row.append(thumbnail,info,purityCell,actions);list.append(row);
 }
 const reportViewer=document.createElement('section');reportViewer.className='report-viewer';reportViewer.hidden=true;
@@ -51,7 +68,7 @@ let reopenReportsAfterViewer=false;
 function closeReportViewer(){reportViewer.hidden=true;document.body.classList.remove('viewer-open');if(reopenReportsAfterViewer){reopenReportsAfterViewer=false;dialog.showModal();document.body.style.overflow='hidden';}}
 function openReportViewer(report){
   reportViewer.querySelector('.report-viewer-title').textContent=report.name+' · Report #'+report.id;
-  const image=reportViewer.querySelector('img');image.src=report.image;image.alt='Original laboratory report for '+report.name;
+  const image=reportViewer.querySelector('img');image.alt='Original laboratory report for '+report.name;setReportImage(image,report);
   reopenReportsAfterViewer=dialog.open;if(dialog.open)dialog.close();
   reportViewer.hidden=false;document.body.classList.add('viewer-open');document.body.style.overflow='hidden';
   reportViewer.querySelector('.report-viewer-close').focus();
